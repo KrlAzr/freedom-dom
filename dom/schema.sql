@@ -1,0 +1,11 @@
+create schema if not exists dom;
+create schema if not exists extensions;
+create extension if not exists vector with schema extensions;
+set search_path=dom,extensions,public;
+create table if not exists people (phone text primary key, memory text not null default '{}', last_seen bigint not null);
+create table if not exists listings (id text primary key, phone text not null references people, kind text not null, details text not null, embedding vector(1536) not null);
+create table if not exists matches (id text primary key, worker text not null references listings, job text not null references listings, state text not null, reason text not null, unique(worker,job));
+create table if not exists inbox (id text primary key, phone text not null, body text not null, source text not null, created bigint not null, done integer not null default 0, attempts integer not null default 0, retry_at bigint not null default 0);
+create table if not exists outbox (id text primary key, phone text not null, body text not null, state text not null, created bigint not null);
+create table if not exists invitations (token text primary key, phone text not null references people, expires bigint not null, used integer not null default 0);
+revoke all on schema dom from public, anon, authenticated;

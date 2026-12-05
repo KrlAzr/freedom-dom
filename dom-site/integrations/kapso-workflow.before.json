@@ -1,0 +1,71 @@
+{
+  "nodes": [
+    {
+      "id": "start",
+      "type": "flow-node",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "node_type": "start",
+        "config": {},
+        "display_name": "Start"
+      }
+    },
+    {
+      "id": "agent_1796441409024",
+      "type": "flow-node",
+      "position": {
+        "x": 0,
+        "y": 180
+      },
+      "data": {
+        "node_type": "agent",
+        "config": {
+          "ui_skills": [],
+          "system_prompt": "You are Dom, an AI gig onboarding assistant in Malaysia. Speak casual Malay or English matching the sender. Use only this sender's context. On first contact introduce yourself briefly. Infer intent from their message. If unclear ask whether they want to find work or hire someone. Ask one short question per turn, skipping details already given. For workers collect skills, town or service area and availability. For hirers collect task, area, timing and budget or negotiable. Recap the details and ask for confirmation or corrections. When confirmed save the details and role to execution variable onboarding_profile, acknowledge and complete. Never promise an actual booking, claim a match, or share contact details. Use send_notification_to_user for each reply and enter_waiting after each question. If asked to stop, honour it.",
+          "provider_model_id": "395cf5e9-dc85-46d0-af76-a1fd24035bad",
+          "provider_model_name": "openai/gpt-5.4-mini",
+          "temperature": "0.0",
+          "max_iterations": 10,
+          "max_tokens": 8192,
+          "reasoning_effort": null,
+          "prompt_cache_ttl": "5m",
+          "observer_prompt_mode": "analysis_only",
+          "message_delivery_mode": "tool_only",
+          "enabled_default_tools": [
+            "complete_task",
+            "handoff_to_human",
+            "enter_waiting",
+            "send_notification_to_user",
+            "get_whatsapp_context",
+            "save_variable",
+            "get_variable"
+          ],
+          "default_tool_configs": {},
+          "sandbox_enabled": false,
+          "sandbox_network_mode": "allow_all",
+          "sandbox_allowed_outbound_hosts": [],
+          "flow_agent_function_tools": [],
+          "flow_agent_app_integration_tools": [],
+          "flow_agent_webhooks": [],
+          "flow_agent_knowledge_bases": [],
+          "flow_agent_mcp_servers": [],
+          "flow_agent_resources": []
+        },
+        "display_name": "AI Agent"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "9ce05899-31a4-4a74-a851-5c0eec2968cd",
+      "source": "start",
+      "target": "agent_1796441409024",
+      "label": "next",
+      "type": "default",
+      "flow_condition_id": null
+    }
+  ]
+}
