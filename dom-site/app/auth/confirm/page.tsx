@@ -1,4 +1,6 @@
 'use client';
+import {Button} from '@/components/ui/button';
+import {Card} from '@/components/ui/card';
 import {useEffect,useRef,useState} from 'react';
 export default function Confirm(){
  const [message,setMessage]=useState('Confirming your email and signing you in…'),[failed,setFailed]=useState(false),started=useRef(false);
@@ -17,5 +19,5 @@ export default function Confirm(){
   }
   void finish().catch(e=>{setFailed(true);setMessage(e.message)});
  },[]);
- return <main><div className="brand">FreeDom</div><h1>{failed?'Let’s try that again.':'You’re nearly there.'}</h1><p role="status">{message}</p>{failed&&<a className="button" href="/">Back to email confirmation</a>}</main>
+ return <main><div className="brand">FreeDom</div><h1>{failed?'Let’s try that again.':'You’re nearly there.'}</h1><Card className="card"><p role="status">{message}</p>{failed&&<Button asChild><a href="/">Back to email confirmation</a></Button>}</Card></main>
 }
