@@ -4,7 +4,7 @@ import {Button} from '@/components/ui/button';
 import {Card} from '@/components/ui/card';
 import {Input} from '@/components/ui/input';
 import {Label} from '@/components/ui/label';
-import {AudioLines, Mail, Mic, MessageCircle} from 'lucide-react';
+import {Mail, Mic, MessageCircle} from 'lucide-react';
 import {api} from '../lib/browser-api';
 import Voice from './voice';
 type Account={uid:string,email:string,phone:string|null,whatsappUsername?:string|null,activated:boolean,draft:any,callId:string,confirmed:boolean};
@@ -34,7 +34,7 @@ export default function Home(){
  async function activate(){setBusy(true);setNotice('');try{const d=await api('account',{action:'activation'});setActivation(d.url)}catch(e){setNotice(e instanceof Error?e.message:'Please retry.')}finally{setBusy(false)}}
  const remaining=Math.max(0,Math.ceil((resendAt-now)/1000));
  return <main>
-  <header><a href="/" className="wordmark"><AudioLines aria-hidden="true"/>FreeDom</a>{account&&<Button variant="link" onClick={async()=>{await api('auth',{action:'logout'});setAccount(null);setActivation('');setNotice('Signed out.')}}>Sign out</Button>}</header>
+  <header><a href="/" className="wordmark"><img src="/brand/freedom-light.webp" alt="FreeDom" width="150" height="27"/></a>{account&&<Button variant="link" onClick={async()=>{await api('auth',{action:'logout'});setAccount(null);setActivation('');setNotice('Signed out.')}}>Sign out</Button>}</header>
   {loading?<p role="status">Loading your account…</p>:!account&&pendingEmail?<>
    <div className="brand">One quick email check</div><h1>Check your email.</h1>
    <p className="lead">We sent a confirmation link to:<strong className="email-address">{pendingEmail}</strong></p>
@@ -54,6 +54,6 @@ export default function Home(){
    <div className="account-line">Signed in as {account!.email}</div>
    {!account!.activated?<><div className="brand">Email confirmed · Final step</div><h1>Say hi to Dom.</h1><p className="lead">Open WhatsApp and send the ready-made message. Dom will connect your account and help you get started.</p><Card className="card activation"><MessageCircle className="panel-icon" aria-hidden="true"/><h2>Meet Dom on WhatsApp</h2><p>Your message includes a short, one-time code so Dom knows it’s you. Just tap send.</p>{activation?<div className="actions"><Button asChild><a href={activation} target="_blank" rel="noreferrer">Open WhatsApp and send Hi</a></Button><Button variant="secondary" onClick={activate} disabled={busy}>Get a new code</Button></div>:<Button onClick={activate} disabled={busy}>{busy?'Preparing…':'Activate Dom on WhatsApp'}</Button>}<p className="note" role="status">This page updates after you send the message. Your code is valid for 20 minutes.</p></Card></>:<><p className="connected">WhatsApp connected{account!.phone?' · +'+account!.phone:account!.whatsappUsername?' · @'+account!.whatsappUsername:''}</p><Voice key={account!.uid} uid={account!.uid} initialDraft={account!.draft} initialCallId={account!.callId} initialConfirmed={account!.confirmed}/></>}
   </>}
-  {notice&&<p className="status" role="status">{notice}</p>}<footer>FreeDom · English atau Bahasa Melayu.<br/>Your email, WhatsApp and voice drafts belong to one account.</footer>
+  {notice&&<p className="status" role="status">{notice}</p>}<footer><img className="footer-wordmark" src="/brand/freedom-dark.webp" alt="FreeDom" width="135" height="24"/>English atau Bahasa Melayu.<br/>Your email, WhatsApp and voice drafts belong to one account.</footer>
  </main>
 }

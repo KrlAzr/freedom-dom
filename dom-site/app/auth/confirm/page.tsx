@@ -19,5 +19,5 @@ export default function Confirm(){
   }
   void finish().catch(e=>{setFailed(true);setMessage(e.message)});
  },[]);
- return <main><div className="brand">FreeDom</div><h1>{failed?'Let’s try that again.':'You’re nearly there.'}</h1><Card className="card"><p role="status">{message}</p>{failed&&<Button asChild><a href="/">Back to email confirmation</a></Button>}</Card></main>
+ return <main><header><a href="/" className="wordmark"><img src="/brand/freedom-light.webp" alt="FreeDom" width="150" height="27"/></a></header><h1>{failed?'Let’s try that again.':'You’re nearly there.'}</h1><Card className="card"><p role="status">{message}</p>{failed&&<Button asChild><a href="/">Back to email confirmation</a></Button>}</Card></main>
 }
